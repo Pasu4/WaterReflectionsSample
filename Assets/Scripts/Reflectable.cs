@@ -130,7 +130,9 @@ public class Reflectable : MonoBehaviour
             }
             foreach(KeyValuePair<SpriteRenderer, SpriteRenderer> kvp in rendererMap)
             {
-                UpdateRenderer(kvp.Key, kvp.Value);
+                // For whatever reason, this line sometimes causes the wrong sprite to be displayed, even though the correct sprite is assigned
+                //UpdateRenderer(kvp.Key, kvp.Value);
+
                 // Apply mask interaction
                 kvp.Value.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
                 kvp.Value.sortingLayerID = SortingLayer.NameToID(REFLECTION_LAYER);
